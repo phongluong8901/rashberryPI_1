@@ -1,0 +1,610 @@
+#--- intro
+1 GB SRAM
+40GPIO pins: 27 GPIO, UART, I2C, SPI, 3.3v, 5v, GND
+4 USB port
+sd card connector: os
+wifi (iEEE 802.11 - 100m), bluetooth (4.2 - 50m), erthernet
+audio port, camera connector: Ai
+hdmi connectorL display
+display serial interface: 
+usb connector (for ssupply power)
+
+--- 
+using power adapter, laptop - supply
+dung the sd de nap os, lay naptop tai os vao sd card
+-> sau khi nap OS -> lap vao board -> lap chuot, keyboad, screen vao rasberry
+
+--- In rashberry OS
+keyboard layout, time zone, Pi password, ssh access
+
+rashberry Pi configuration:
+- change password
+- display
+- interfaces: camera, ssh, i2c, serrial console, remote GPIO, VNC, Serial port, 1-write
+- performance: GPU memory - 76, FAN GPIO - 14 , fan temperature - 80
+- localisation: en UTF, area, model, wifi country
+
+-- sua tren os
+sudo raspi-config
+
+-- networking
+ethernet, wifi, bluetothh
+IOT, Home aautomation, web server, network monitoring
+remote desktop sharing
+
+- rashberry - conectiong ethernet cable (network LED flikering) - Dlink (pi IP address) - laptop
+VNC viewer to connect ssh
+ifconfig
+
+-- wifi networking
+ifconfig 
+wlan0 - inet
+
+ifconfig wlan0
+-> inet
+
+#--- Pi OS
+linux
+
+-- cmd
+
+#---linux commnad
+pwd
+
+mkdir app_test
+localisation
+
+nano hello.txt
+cat hello.txt
+
+rm hello.txt
+rmdir hello.txt
+ 
+#--- file system
+text editor
+
+nano editor
+https://www.nano-editor.org/
+
+GNU
+https://www.nano-editor.org/dist/v2.2/nano.html
+
+
+#--- VNC virtual network computing
+remoteyly rasberry 
+real VNC, ultra VNC, tightVNC
+https://manage.realvnc.com/en/auth/sign_up
+https://www.realvnc.com/en/connect/download/viewer/
+
+
+install VNC (laptop)
+vnc viewer - download
+
+192.168.0.1 - D-link (xem ip rashberry)
+
+-> remote vao pi qua vnc
+-> configuration pi - enable vnc
+
+remote transfer file
+
+http, https, ftp
+git, 
+iotarduino (github) -> git clone
+
+remote access internet
+-> readVNC (home)
+
+supper user - root user (sudo)
+sudo apt install arduino
+sudo apt install scrot
+
+#--- hardware
+27GPIO
+3.3V power
+8 GND
+2 I2C
+9 SPIO
+
+import RPI.GPIO as GPIO
+
+input: read data fron sensor
+output: write data to actuator
+https://sourceforge.net/p/raspberry-gpio-python/wiki/BasicUsage/
+
+
+#--- biling led
+R 220 om + led + GPIO21
+
+import RPi.GPIO as GPIO # Tích hợp thư viện điều khiển chân cắm (GPIO) của Raspberry Pi, đặt tên viết tắt là GPIO cho ngắn gọn.
+import time             # Tích hợp thư viện thời gian để sử dụng hàm delay (tạm dừng chương trình).
+
+GPIO.setmode(GPIO.BCM) # Cấu hình cách gọi tên các chân GPIO theo chuẩn tên chip (BCM), thay vì gọi theo số thứ tự chân vật lý.
+GPIO.setup(21, GPIO.OUT) # Thiết lập chân BCM số 21 đóng vai trò là chân XUẤT tín hiệu điện (Output).
+ 
+while (True):                 # Tạo một vòng lặp vô hạn (chạy liên tục không bao giờ dừng).
+    GPIO.output(21, GPIO.HIGH) # Xuất điện áp mức CAO (3.3V) ra chân 21 -> Làm đèn LED bật sáng.
+    time.sleep(1)             # Tạm dừng toàn bộ chương trình trong 1 giây (đèn LED sáng trong 1s).
+    GPIO.output(21, GPIO.LOW)  # Xuất điện áp mức THẤP (0V) ra chân 21 -> Làm đèn LED tắt.
+    time.sleep(1)             # Tạm dừng toàn bộ chương trình trong 1 giây (đèn LED tắt trong 1s).
+
+
+#--- traffic light control system
+#--- Buzzer
+#--- DHT11 sensor
+DHT11 là một loại cảm biến kỹ thuật số (Digital) rất phổ biến dùng để đo nhiệt độ và độ ẩm của môi trường xung quanh.
+
+
+#--- Cloud data monitoring pi
+--- IOT using thingspeak
+ThingSpeak là một nền tảng IoT Analytics platform (nền tảng phân tích dữ liệu IoT) nguồn mở trên đám mây (Cloud), cho phép bạn thu thập, lưu trữ, phân tích và hiển thị dữ liệu từ các thiết bị phần cứng (như Raspberry Pi, Arduino, ESP8266/ESP32...) gửi lên thông qua giao thức HTTP hoặc MQTT.
+
+ThingSpeak được phát triển bởi MathWorks – công ty mẹ của phần mềm tính toán đồ họa nổi tiếng MATLAB. Vì vậy, điểm mạnh lớn nhất của ThingSpeak là khả năng tích hợp sâu với MATLAB để phân tích dữ liệu chuyên sâu.
+ThingSpeak hoạt động dựa trên khái niệm các Channels (Kênh dữ liệu):
+
+Mỗi tài khoản có thể tạo nhiều Channel (ví dụ: Kênh "Trạm thời tiết phòng khách").
+
+Mỗi Channel có tối đa 8 trường dữ liệu (Fields) để chứa các thông số khác nhau (ví dụ: Field 1 chứa Nhiệt độ, Field 2 chứa Độ ẩm, Field 3 chứa Ánh sáng...).
+
+Thiết bị IoT của bạn (như chiếc Raspberry Pi đang đọc cảm biến DHT11 của bạn) sẽ gửi một đường link HTTP (hoặc gói tin MQTT) chứa dữ liệu kèm theo một mã API Key (mật khẩu của kênh) lên ThingSpeak.
+
+ThingSpeak nhận được sẽ lập tức vẽ thành các đồ thị đường thẳng (Charts) theo thời gian thực rất trực quan.
+
+Hiển thị trực quan (Visualization): Tự động vẽ biểu đồ tròn, biểu đồ đường, đồng hồ đo (Gauge), bóng đèn LED hiển thị trạng thái mà bạn không cần phải code giao diện web.
+
+Tích hợp MATLAB: Bạn có thể viết code MATLAB trực tiếp trên giao diện web của ThingSpeak để xử lý dữ liệu (ví dụ: tính nhiệt độ trung bình trong ngày, lọc nhiễu tín hiệu, hoặc dự đoán xu hướng thời tiết).
+
+Phản ứng với dữ liệu (React / TweetControl): Bạn có thể cài đặt điều kiện, ví dụ: "Nếu nhiệt độ gửi lên vượt quá 40°C, hãy gửi một tin nhắn cảnh báo qua Twitter (X) hoặc kích hoạt một thiết bị khác bật quạt".
+
+https://thingspeak.com/
+
+https://www.mathworks.com/help/thingspeak/
+https://thingspeak.com/login?skipSSOCheck=true
+https://twitter.com/
+https://www.mathworks.com/help/thingspeak/rest-api.html
+https://play.google.com/store/apps/details?id=com.cinetica_tech.thingview&hl=en_US&pli=1
+
+--- matlap
+http, MQTT
+
+#--- thing speak rest api
+app - thingspeak api - Cloud
+mobile http - server
+
+#--- sending T and H
+
+#--- sending alerts or notifications
+
+#--- thingview app
+
+
+#--- automation using IFFTTT
+1. IFTTT là gì?
+IFTTT là viết tắt của cụm từ If This Then That (Nếu việc Này xảy ra, thì làm việc Kia).
+
+Đây là một nền tảng kết nối trung gian trên mạng (Cloud). Nhiệm vụ của nó là làm cầu nối để các thiết bị phần cứng (như Raspberry Pi, ESP32, bóng đèn thông minh) và các ứng dụng phần mềm (như Gmail, Google Sheets, Facebook, Telegram) có thể "nói chuyện" và tự động hóa công việc với nhau, dù chúng vốn không thuộc cùng một công ty sản xuất.
+
+-- smart applets
+Nếu IFTTT là cái nhà máy, thì Applet (hay Smart Applet) chính là một dây chuyền sản xuất hoặc một kịch bản tự động hóa cụ thể do bạn thiết lập ra trên nhà máy đó.Một Applet thông minh luôn được cấu thành từ 2 phần cốt lõi:Trigger (If This - Bộ kích hoạt): Là sự kiện đầu vào.Action (Then That - Hành động): Là kết quả đầu ra.💡 Ví dụ thực tế cho dễ hiểu:Bạn tạo một Smart Applet trên IFTTT với quy định:IF (Nếu): Cảm biến DHT11 trên Raspberry Pi báo nhiệt độ phòng cao hơn $30^\circ\text{C}$. (Đây là Trigger)THEN (Thì): Tự động gửi một tin nhắn cảnh báo qua Telegram về điện thoại của bạn. (Đây là Action)Toàn bộ kịch bản tự động này được gọi là một Smart Applet.
+
+-> vao ifttt, applets, google sheets, gmail, world health organize
+
+#--- seing email alert notification based on motion detection
+PIR motion sensor
+PIR Motion Sensor (viết tắt của Passive Infrared Sensor - Cảm biến hồng ngoại thụ động) 
+là loại cảm biến dùng để phát hiện chuyển động của con người hoặc động vật thông qua tia hồng ngoại mà cơ thể họ phát ra.Loại cảm biến này cực kỳ phổ biến trong 
+các hệ thống an ninh chống trộm, bật tắt đèn tự động ở hành lang/nhà vệ sinh, hoặc các dự án IoT với Raspberry Pi, Arduino.1. Tại sao gọi là "Thụ động" (Passive)?
+Cảm biến này không hề phát ra bất kỳ tia năng lượng nào (như tia laser hay sóng âm). Nó hoàn toàn "đứng yên" để tiếp nhận (thụ động) các bức xạ hồng ngoại từ môi trường xung quanh.
+Vì mọi vật thể có nhiệt độ (đặc biệt là con người và động vật có thân nhiệt khoảng $37^\circ\text{C}$) đều liên tục phát ra tia hồng ngoại. Khi một người đi ngang qua tầm nhìn của 
+cảm biến, lượng tia hồng ngoại tại vị trí đó sẽ thay đổi đột ngột, giúp cảm biến nhận biết có chuyển động.
+
+2. Cấu tạo bên trong và chiếc "Mũ trắng"Thấu kính Fresnel (Mặt nạ nhựa màu trắng dạng vòm): Nhiều người lầm tưởng đây chỉ là nắp đậy cho đẹp, nhưng thực chất nó là một thấu kính đặc biệt. Nó giúp gom các tia hồng ngoại từ nhiều góc góc khác nhau rồi tập trung (hội tụ) vào mắt cảm biến bên trong, giúp mở rộng góc quét của cảm biến (thường khoảng $110^\circ - 120^\circ$).Cảm biến nhiệt điện (Pyroelectric Sensor):
+ Nằm bên dưới mũ trắng, là thành phần chính có nhiệm vụ biến đổi sự thay đổi của tia hồng ngoại thành tín hiệu điện.
+
+3. Các thông số và Núi vặn điều chỉnh (Trên module HC-SR501 phổ biến)
+Nếu bạn lật mặt sau của module PIR (thường là mã HC-SR501), bạn sẽ thấy 2 biến trở (núm vặn) màu cam:
+
+Núm chỉnh độ nhạy (Sensitivity): Vặn để chỉnh khoảng cách phát hiện (thường từ 3 mét đến 7 mét).
+
+Núm chỉnh thời gian trễ (Time-delay): Vặn để chỉnh thời gian giữ tín hiệu ở mức CAO (HIGH) sau khi phát hiện chuyển động (thường từ 3 giây đến 5 phút).
+ Ví dụ: bạn muốn đèn sáng duy trì trong 10 giây sau khi người đi qua rồi mới tắt.
+
+#--- SMTP protocol - simple mail transfer protocol
+SMTP là viết tắt của Simple Mail Transfer Protocol (Giao thức truyền tải thư điện tử đơn giản). Đây là giao thức tiêu chuẩn mã nguồn mở được sử dụng để gửi thư điện tử (Email) qua mạng Internet.
+
+Nếu ví một bức email như một bức thư tay truyền thống, thì SMTP chính là bác bưu tá chịu trách nhiệm nhận thư từ tay bạn, mang đến bưu điện trung gian và chuyển phát nó đến bưu điện của người nhận.
+
+1. Nhiệm vụ chính của SMTP là gì?
+SMTP là giao thức chỉ dùng để GỬI THƯ (Push Protocol). Nó hoạt động ở 2 chặng:
+
+Chuyển thư từ ứng dụng của bạn (Client - như Outlook, Gmail, hoặc đoạn code Python của bạn) lên máy chủ gửi thư (SMTP Server).
+
+Chuyển thư giữa các máy chủ gửi thư (SMTP Server) với nhau trên Internet cho đến khi tới đích.
+
+⚠️ Lưu ý quan trọng: SMTP không làm nhiệm vụ nhận hay tải thư về máy. Để tải thư từ trên server về điện thoại hoặc laptop để đọc, người ta phải dùng các giao thức khác là IMAP hoặc POP3.
+Khi cấu hình phần mềm hoặc viết code gửi mail bằng SMTP, bạn sẽ phải chọn một trong các cổng sau:
+
+Cổng 25: Cổng tiêu chuẩn mặc định ban đầu. Tuy nhiên, hiện nay cổng này rất dễ bị các nhà mạng chặn vì lý do bảo mật và chống phát tán thư rác (Spam).
+
+Cổng 465: Cổng dành cho kết nối bảo mật sử dụng phương thức mã hóa SSL (Secure Sockets Layer).
+
+Cổng 587 (Khuyên dùng): Cổng phổ biến nhất hiện nay dành cho SMTP có bảo mật nâng cao sử dụng TLS (Transport Layer Security). Hầu hết các dịch vụ như Gmail, Outlook đều dùng cổng này.
+
+--
+import smtplib          # Tích hợp thư viện SMTP để kết nối và gửi email qua Internet.
+import RPi.GPIO as GPIO # Tích hợp thư viện điều khiển các chân cắm GPIO của Raspberry Pi.
+import time             # Tích hợp thư viện thời gian để tạo độ trễ.
+
+GPIO.setmode(GPIO.BCM)  # Cấu hình đếm số chân theo tên chip Broadcom (BCM).
+GPIO.setup(21, GPIO.IN) # Thiết lập chân BCM 21 làm chân NHẬN tín hiệu vào (Input) từ cảm biến.
+
+s = smtplib.SMTP('smtp.gmail.com', 587) # Khởi tạo kết nối tới máy chủ SMTP của Gmail qua cổng bảo mật 587.
+s.starttls()            # Kích hoạt chế độ mã hóa TLS để bảo mật thông tin đăng nhập và nội dung thư.
+s.login("your gmail", "app password") # Đăng nhập vào tài khoản Gmail bằng email và Mật khẩu ứng dụng (App Password).
+
+message = "Motion detected" # Khởi tạo chuỗi văn bản chứa nội dung bức thư sẽ gửi đi.
+
+while(True):             # Bắt đầu vòng lặp vô hạn để liên tục giám sát cảm biến.
+    x = GPIO.input(21)  # Đọc trạng thái điện áp tại chân 21 (trả về giá trị 0 hoặc 1).
+    print(x)            # In giá trị x ra màn hình Terminal để kiểm tra.
+    time.sleep(2)       # Tạm dừng chương trình trong 2 giây trước khi kiểm tra điều kiện (và tạo độ trễ cho cảm biến).      
+    if(x == 0):         # NẾU giá trị đọc được bằng 0 (Lưu ý quan trọng: xem giải thích lỗi logic bên dưới):
+        s.sendmail("your gmail", "to email address", message) # Thực hiện gửi thư từ Gmail của bạn tới Gmail người nhận.
+
+s.quit() # Ngắt kết nối một cách an toàn với máy chủ Gmail (Tuy nhiên lệnh này sẽ không bao giờ được chạy vì vòng lặp while phía trên là vô hạn).
+
+#--- Twillio 
+Twilio là một nền tảng đám mây cung cấp các dịch vụ CPaaS (Communications Platform as a Service - Nền tảng giao tiếp dưới dạng dịch vụ). Nói một cách đơn giản, Twilio cung cấp các công cụ (gọi là API) giúp các lập trình viên có thể dễ dàng tích hợp các tính năng gọi điện, nhắn tin SMS, gửi tin nhắn WhatsApp, hoặc gửi Email vào trong ứng dụng hoặc đoạn code của mình mà không cần phải xây dựng hệ thống viễn thông phức tạp.
+
+Thay vì phải ký hợp đồng với các nhà mạng viễn thông (như Viettel, Vinaphone ở Việt Nam) để mua đầu số, bạn chỉ cần tạo tài khoản Twilio, họ sẽ cấp cho bạn một số điện thoại ảo và các đoạn code mẫu. Việc của bạn chỉ là gọi lệnh trong code để gửi tin nhắn hoặc thực hiện cuộc gọi.
+
+1. Các tính năng chính của Twilio
+Twilio Programmable SMS: Giúp gửi và nhận tin nhắn văn bản (SMS) đến hầu hết các số điện thoại trên toàn thế giới. Đây là tính năng phổ biến nhất, thường dùng để gửi mã xác thực OTP khi bạn đăng ký tài khoản (như Grab, Facebook, ngân hàng...).
+
+Twilio Programmable Voice: Giúp ứng dụng của bạn tự động thực hiện cuộc gọi đi hoặc nhận cuộc gọi đến. Bạn có thể lập trình để tổng đài tự động đọc một đoạn văn bản thành giọng nói (Text-to-Speech) hoặc phát một file ghi âm khi người dùng bắt máy.
+
+Twilio WhatsApp Business API: Giúp doanh nghiệp gửi tin nhắn tự động chăm sóc khách hàng qua ứng dụng WhatsApp.
+
+SendGrid (by Twilio): Nền tảng chuyên dụng dùng để quản lý và gửi Email marketing hoặc email hệ thống với số lượng cực lớn.
+
+2. Ứng dụng Twilio trong lập trình IoT (Raspberry Pi của bạn)
+Tiếp tục với chuỗi dự án dùng cảm biến PIR để phát hiện trộm trên Raspberry Pi của bạn, nếu bạn thấy gửi Email (qua SMTP hoặc IFTTT) vẫn chưa đủ nhanh, bạn muốn hệ thống tự động nhắn tin SMS trực tiếp vào số điện thoại di động của bạn (ngay cả khi điện thoại không bật 3G/Wifi), thì Twilio là giải pháp hoàn hảo nhất.
+5aaaa
+
+human - PIR sensor - rashberry pi - Twilio - notification sent to mobile
+--
+# Tích hợp các thư viện cần thiết: Twilio để nhắn tin, GPIO để điều khiển chân cắm, và time để tạo độ trễ.
+from twilio.rest import Client # Nhập lớp Client từ thư viện Twilio để thiết lập kết nối API.
+import RPi.GPIO as GPIO        # Tích hợp thư viện điều khiển chân cắm GPIO của Raspberry Pi.
+import time                    # Tích hợp thư viện thời gian để tạo hàm delay.
+ 
+# Cấu hình chế độ chân GPIO và thiết lập chân số 18 làm chân nhận tín hiệu đầu vào.
+GPIO.setmode(GPIO.BCM)         # Chọn cách đếm số chân theo tên chip Broadcom (BCM).
+GPIO.setup(18, GPIO.IN)        # Thiết lập chân BCM 18 làm chân NHẬN tín hiệu (Input) từ cảm biến PIR.
+ 
+# Khai báo các thông tin định danh tài khoản Twilio để xác thực quyền gửi tin nhắn SMS.
+account_sid = "ACdd2523939b4a9086e6094271f234545" # Mã ID tài khoản Twilio duy nhất của bạn.
+auth_token = "867e9313qewrret432453657"           # Mã mã token bảo mật tương ứng với tài khoản trên.
+client = Client(account_sid, auth_token)          # Khởi tạo đối tượng kết nối đến hệ thống của Twilio.
+ 
+# Hàm xử lý việc gửi tin nhắn bằng Twilio khi có chuyển động.
+def SendMsg():
+	print("Sending.....")     # In dòng chữ "Sending....." ra màn hình terminal để biết hàm đang chạy.
+	message = client.messages.create( # Gọi hàm tạo và gửi một tin nhắn mới từ hệ thống đám mây Twilio.
+			body="Motion detected!",  # Nội dung tin nhắn SMS sẽ gửi về điện thoại di động của bạn.
+			from_='+14159407210',     # Số điện thoại ảo (số Mỹ/Canada) mà Twilio cấp cho tài khoản của bạn.
+			to='+919704309100'        # Số điện thoại di động của bạn nhận tin nhắn (đầu số +91 là của Ấn Độ).
+	                )
+	print(message.sid)        # In ra mã chuỗi ID quản lý tin nhắn (SID) từ Twilio để xác nhận đã gửi đi thành công.
+
+# Vòng lặp chính chạy vô hạn để liên tục kiểm tra cảm biến và kích hoạt hàm gửi tin nhắn.
+while(True):
+	x = GPIO.input(18)        # Đọc trạng thái điện áp tại chân BCM 18 (1: có chuyển động, 0: không có).
+	print(x)                  # In giá trị x ra màn hình để theo dõi trực quan tại chỗ.
+	if(x == 1):               # NẾU phát hiện chuyển động (cảm biến phát hiện người và xuất dòng điện 3.3V):
+		SendMsg()             # Gọi hàm SendMsg() phía trên để tiến hành nhắn tin SMS báo động.
+	else:                     # NGƯỢC LẠI, nếu không có chuyển động (x == 0):
+		pass                  # Không làm gì cả, bỏ qua và đi tiếp vòng lặp.
+	time.sleep(1)             # Tạm dừng toàn bộ chương trình trong 1 giây trước khi bước vào lượt kiểm tra tiếp theo.
+
+
+#--- AWS IOT Core
+
+1. AWS IoT Core là gì?
+AWS IoT Core là một nền tảng đám mây (Cloud) được quản lý hoàn toàn bởi Amazon. Nó cho phép hàng tỷ thiết bị IoT (như Raspberry Pi, ESP32, xe tự lái, cảm biến nhà máy...) kết nối an toàn và giao tiếp mượt mà với các dịch vụ đám mây khác của AWS và với nhau.
+
+Nó có khả năng xử lý hàng tỷ gói tin từ thiết bị gửi lên cùng một lúc mà không sợ bị nghẽn mạng (khả năng mở rộng quy mô cực kỳ khủng khiếp mà ThingSpeak không bao giờ làm được).
+
+2. Giải thích lộ trình các bài học trong Module của bạn
+Module này sẽ dẫn dắt bạn từng bước một để biến chiếc Raspberry Pi (đang đọc cảm biến DHT11) thành một thiết bị IoT chuẩn công nghiệp:
+
+🔹 Bài 1 & 2: Tạo thiết bị trên Cloud (Creating Devices in AWS IoT Core)
+AWS IoT Core quản lý các thiết bị theo mô hình Digital Twin (Bản sao kỹ thuật số) gọi là Thing. Bạn sẽ lên giao diện Web của AWS để đăng ký một "Thing" đại diện cho chiếc Raspberry Pi ở nhà của bạn.
+
+🔹 Bài 3: Bảo mật tuyệt đối (Obtaining AWS Certificates Credentials)
+Đây là điểm khác biệt lớn nhất so với ThingSpeak (vốn chỉ dùng một chuỗi API Key dạng chữ thô sơ):
+
+AWS IoT Core bắt buộc mọi thiết bị phải sử dụng Chứng chỉ mã hóa X.509 (Certificates).
+
+Bạn sẽ phải tải các file chứng chỉ này (.pem, .key) từ AWS về và lưu vào trong thẻ nhớ của Raspberry Pi. Thiết bị của bạn phải có các "chìa khóa" mã hóa này thì AWS mới cho phép kết nối để tránh hacker xâm nhập.
+
+🔹 Bài 4 & 5: Giao thức MQTT và AWS IoT Python SDK
+MQTT: Thay vì dùng giao thức HTTP GET (như lệnh requests.get ở bài ThingSpeak), AWS IoT Core sử dụng MQTT – giao thức truyền dữ liệu siêu nhẹ, siêu nhanh dành riêng cho IoT. Nó hoạt động theo cơ chế Publish (Xuất bản) và Subscribe (Đăng ký) dữ liệu.
+
+AWS IoT Python SDK: Là bộ thư viện do chính Amazon viết sẵn cho ngôn ngữ Python để bạn cài lên Raspberry Pi, giúp code của bạn tự động xử lý việc kết nối, xác thực chứng chỉ bảo mật và gửi gói tin MQTT đi rất dễ dàng.
+
+🔹 Bài 6 & 7: Viết code Python gửi dữ liệu và Xem trực quan (Visualizing Data)
+Bạn sẽ viết một file Python trên Raspberry Pi để đọc DHT11, sau đó dùng SDK để gửi (Publish) dữ liệu dạng JSON lên một Topic (chủ đề) trên AWS.
+
+Cuối cùng, bạn sẽ dùng công cụ MQTT test client tích hợp sẵn trên giao diện AWS để "hứng" dữ liệu này và vẽ biểu đồ theo dõi nhiệt độ, độ ẩm theo thời gian thực.
+
+
+---
+MQTT,  HTTPS, LOraWan
+
+firmware -> rassbery pi + sensor/actuator + connectivily
+
+1. MQTT (Message Queuing Telemetry Transport) - Giao thức siêu nhẹ cho thiết bịMQTT được thiết kế riêng cho các thiết bị có cấu hình yếu (như ESP32, Arduino) và mạng internet không ổn định.Cơ chế hoạt động: Nó không truyền trực tiếp giữa 2 thiết bị mà thông qua một tổng đài trung gian gọi là MQTT Broker. Thiết bị A "Bắn" (Publish) dữ liệu lên một chủ đề (Topic). Thiết bị B muốn nhận thì "Đăng ký" (Subscribe) vào Topic đó.Ưu điểm: Gói tin cực kỳ nhỏ gọn (chỉ vài byte cho phần tiêu đề), tiết kiệm băng thông và năng lượng tối đa. Khả năng cập nhật trạng thái gần như ngay lập tức (Real-time).Ví dụ thực tế: Hệ thống nhà thông minh (Nhấn nút trên điện thoại $\rightarrow$ Đèn bật ngay lập tức) hoặc app chat như Facebook Messenger cũng dùng biến thể của MQTT.
+
+2. HTTPS (Hypertext Transfer Protocol Secure) - Giao thức Web truyền thống
+HTTPS là giao thức tiêu chuẩn mà bạn dùng hàng ngày để lướt Web, Facebook, xem Youtube.
+
+Cơ chế hoạt động: Hoạt động theo kiểu Request - Response (Hỏi - Đáp). Thiết bị của bạn (Client) phải chủ động gửi một yêu cầu lên Server, Server nhận được sẽ xử lý và trả kết quả về rồi ngắt kết nối.
+
+Ưu điểm: Cực kỳ bảo mật (nhờ mã hóa SSL/TLS), truyền được các file dữ liệu lớn, hình ảnh, video phức tạp.
+
+Nhược điểm trong IoT: Gói tin HTTPS rất nặng vì chứa nhiều thông tin rườm rà (Header lớn). Nếu bắt một con chip nhỏ chạy pin gửi dữ liệu bằng HTTPS liên tục, nó sẽ rất nhanh hết pin và quá tải.
+
+Ví dụ thực tế: Gửi dữ liệu nhiệt độ lên ThingSpeak (như đoạn code requests.get() bạn làm ở các câu trước).
+
+3. LoRaWAN (Long Range Wide Area Network) - Giao thức khoảng cách xa, không cần Internet
+LoRaWAN là một giao thức mạng diện rộng, sử dụng sóng radio tần số thấp để truyền dữ liệu đi xa mà không cần đến Wifi hay sóng 3G/4G/5G.
+
+Cơ chế hoạt động: Các cảm biến (Node) ở xa sẽ phát sóng radio chứa dữ liệu. Một trạm thu sóng (Gateway) ở gần đó (trong vòng 10km) sẽ hứng lấy sóng này và chuyển tiếp nó lên mạng Internet để vào Cloud Server.
+
+Ưu điểm: Khoảng cách truyền xa khủng khiếp (lên tới hơn 10km ở vùng thoáng). Thiết bị tiêu thụ ít điện đến mức 1 viên pin tiểu có thể nuôi cảm biến chạy liên tục từ 5 đến 10 năm.
+
+Nhược điểm: Chỉ gửi được các gói dữ liệu siêu nhỏ (ví dụ: vài ký tự chữ hoặc số). Không thể truyền hình ảnh, âm thanh hay file lớn.
+
+Ví dụ thực tế: Đặt các cảm biến đo độ ẩm đất ở giữa một cánh đồng rộng hàng trăm héc-ta (nơi không có Wifi hay sóng điện thoại), hoặc các cột đèn đường thông minh tự động báo lỗi về trung tâm thành phố.
+
+========================================================================
+BẢNG SO SÁNH NHANH GIỮA MQTT, HTTPS VÀ LORAWAN TRONG IOT
+========================================================================
+
+1. Đặc điểm: Mô hình hoạt động
+- MQTT: Publish / Subscribe (Xuất bản / Đăng ký qua Broker trung gian)
+- HTTPS: Client / Server (Hỏi - Đáp trực tiếp: Yêu cầu và Phản hồi)
+- LoRaWAN: Mạng hình sao (Cảm biến Node -> Trạm Gateway -> Cloud Server)
+
+2. Đặc điểm: Tốc độ / Băng thông dữ liệu
+- MQTT: Thấp đến Trung bình (Chỉ vài KB cho mỗi gói tin)
+- HTTPS: Rất cao (Có thể truyền dữ liệu từ vài MB đến hàng GB)
+- LoRaWAN: Siêu thấp (Chỉ truyền vài mẩu byte nhỏ, vài chục ký tự chữ/số)
+
+3. Đặc điểm: Khoảng cách truyền dẫn
+- MQTT: Phụ thuộc vào hạ tầng Internet có sẵn (Wifi, Mạng LAN, sóng 3G/4G/5G)
+- HTTPS: Phụ thuộc vào hạ tầng Internet có sẵn (Wifi, Mạng LAN, sóng 3G/4G/5G)
+- LoRaWAN: Siêu xa (Tự phát sóng radio tầm xa, từ 5km đến 15km không cần Internet)
+
+4. Đặc điểm: Năng lượng tiêu thụ (Thời lượng pin)
+- MQTT: Thấp (Được tối ưu tốt để chạy trên các thiết bị dùng pin nhỏ)
+- HTTPS: Cao (Tốn pin do cấu trúc gói tin nặng, phải duy trì kết nối phức tạp)
+- LoRaWAN: Cực kỳ thấp (Thiết bị có thể chạy liên tục từ 5 đến 10 năm chỉ với 1 viên pin)
+
+5. Đặc điểm: Ứng dụng tốt nhất trong thực tế
+- MQTT: Hệ thống Nhà thông minh (Smarthome), gửi dữ liệu cảm biến cập nhật liên tục.
+- HTTPS: Tải file dữ liệu lớn, hiển thị giao diện Web, thực hiện các giao dịch cần bảo mật cao.
+- LoRaWAN: Nông nghiệp thông minh (đo độ ẩm đất ngoài cánh đồng), Đô thị thông minh (quản lý đèn đường).
+
+========================================================================
+PHÂN TÍCH CHI TIẾT TỪNG GIAO THỨC
+========================================================================
+
+1. GIAO THỨC MQTT (Message Queuing Telemetry Transport)
+- Định nghĩa: Là giao thức nhắn tin siêu nhẹ được thiết kế riêng cho các thiết bị phần cứng có cấu hình yếu (như ESP32, Arduino, Raspberry Pi) và hoạt động trong môi trường băng thông mạng thấp hoặc không ổn định.
+- Cơ chế: Hoạt động thông qua một tổng đài trung gian gọi là MQTT Broker. Thiết bị gửi không truyền trực tiếp cho thiết bị nhận. Thay vào đó, thiết bị gửi "Bắn" (Publish) dữ liệu vào một chủ đề (Topic). Thiết bị nhận muốn lấy dữ liệu thì "Đăng ký" (Subscribe) vào Topic đó.
+- Điểm mạnh: Tiết kiệm băng thông tối đa, phản hồi gần như ngay lập tức (Real-time).
+- Ví dụ: Ứng dụng điều khiển bật/tắt đèn từ xa, robot gửi tọa độ liên tục, hoặc ứng dụng chat Facebook Messenger.
+
+2. GIAO THỨC HTTPS (Hypertext Transfer Protocol Secure)
+- Định nghĩa: Là giao thức truyền tải siêu văn bản có bảo mật, tiêu chuẩn cốt lõi của toàn bộ mạng Internet toàn cầu mà chúng ta dùng để lướt web hàng ngày.
+- Cơ chế: Hoạt động theo mô hình Request - Response (Hỏi - Đáp). Thiết bị của bạn (Client) phải chủ động gửi một yêu cầu lên Server. Server nhận được yêu cầu, xử lý, trả lại kết quả (như trang web, hình ảnh, file) rồi lập tức ngắt kết nối.
+- Điểm mạnh: Độ bảo mật cực cao nhờ mã hóa SSL/TLS, có khả năng truyền tải các file dữ liệu rất lớn và phức tạp.
+- Nhược điểm: Gói tin chứa nhiều thông tin rườm rà (Header lớn). Nếu bắt một con chip nhỏ chạy pin gửi dữ liệu bằng HTTPS liên tục, thiết bị sẽ rất nhanh hết pin và quá tải.
+- Ví dụ: Gửi dữ liệu nhiệt độ từ Raspberry Pi lên ThingSpeak bằng lệnh requests.get(), lướt Facebook, xem Youtube.
+
+3. GIAO THỨC LORAWAN (Long Range Wide Area Network)
+- Định nghĩa: Là giao thức mạng diện rộng tầm xa, sử dụng công nghệ điều chế sóng radio tần số thấp để truyền dữ liệu đi xa mà hoàn toàn không cần đến Wifi, mạng LAN hay sóng điện thoại (3G/4G/5G).
+- Cơ chế: Các cảm biến (Node) được đặt ở vùng sâu vùng xa sẽ phát sóng vô tuyến chứa dữ liệu ra môi trường. Một thiết bị thu sóng (Gateway) đặt trong bán kính khoảng 10km sẽ hứng lấy các sóng này, sau đó kết nối Internet để đẩy dữ liệu lên Cloud trung tâm.
+- Điểm mạnh: Khoảng cách truyền xa khủng khiếp, xuyên qua được vật cản tốt. Thiết bị tiêu thụ cực kỳ ít điện năng.
+- Nhược điểm: Băng thông cực kỳ hẹp, chỉ gửi được các chuỗi dữ liệu siêu nhỏ (như số đo, ký tự ngắn). Hoàn toàn không thể truyền hình ảnh, âm thanh hay file lớn.
+- Ví dụ: Cảm biến đo chất lượng nước đặt dọc dòng sông, cảm biến đo độ ẩm đất ở giữa rừng hoặc cánh đồng rộng hàng trăm héc-ta.
+
+========================================================================
+TÓM LẠI CÁCH CHỌN CHO DỰ ÁN IOT
+========================================================================
+- Chọn HTTPS khi: Hệ thống cần độ bảo mật cao, thỉnh thoảng mới gửi dữ liệu một lần, hoặc cần truyền file lớn/hình ảnh camera.
+- Chọn MQTT khi: Các thiết bị cần giao tiếp qua lại với nhau liên tục, yêu cầu tốc độ phản hồi phải nhanh và tức thì (như bấm nút trên điện thoại thì đèn nhà phải sáng ngay).
+- Chọn LoRaWAN khi: Dự án làm ngoài trời, nông nghiệp, lâm nghiệp ở khoảng cách xa hàng cây số, nơi hoàn toàn không có sẵn điện lưới hay hạ tầng Internet (Wifi/4G).
+
+aws SNS: email, sms, push notifications, pub/sub
+device - aws iot - sns -email
+
+aws s3: png, video, mp3, file
+device - aws iot - s3 bucket
+
+aws lambda: 
+iot device - aws iot - data processing - downstream
+
+BI tool
+iot device - aws iot - iot analytics - aws quick sight
+
+--- create aws
+email + credit / debit card
+
+--- createing device in aws iot Core
+internet of thing
+all device -> things -> create single thing -> create thing type -> no shadow -> auto generate Certificate
+create policy - policu name - policy document
+down cerificate
+thing details
+
+-> certificate of aws iot (pem + key)
+
+
+--- aws iot device SDKs
+https://github.com/aws/aws-iot-device-sdk-python-v2
+
+Đường link GitHub bạn vừa gửi (https://github.com/aws/aws-iot-device-sdk-python-v2) chính là Bộ công cụ phát triển phần mềm AWS IoT phiên bản 2 dành cho ngôn ngữ Python (gọi tắt là AWS IoT Python SDK v2).
+
+Đây chính là thư viện cốt lõi mà tài liệu học AWS của bạn nhắc tới ở phần "Harnessing MQTT and AWS IoT Python SDK". Bản chất của nó là một tập hợp các đoạn code được Amazon viết sẵn để bạn cài lên Raspberry Pi, giúp bạn kết nối phần cứng của mình với đám mây AWS IoT Core một cách nhanh nhất và an toàn nhất.
+
+Dưới đây là chi tiết về thư viện này:
+
+1. Tại sao phải dùng thư viện này?
+Nếu không có SDK này, bạn sẽ phải tự viết code từ đầu để xử lý hàng loạt vấn đề phức tạp như: cách bắt tay mã hóa với chứng chỉ bảo mật X.509, cách tự cấu hình gói tin MQTT chuẩn định dạng của Amazon, hay cách tự động kết nối lại khi mạng Wifi của Raspberry Pi bị rớt.
+
+AWS IoT Python SDK v2 ra đời để làm hết những việc nặng nhọc đó. Bạn chỉ cần gọi vài dòng lệnh đơn giản là thiết bị đã có thể:
+
+Tự động cấu hình bảo mật TLS bằng các file chứng chỉ (.pem, .key) bạn tải về.
+
+Tự động kết nối, ngắt kết nối và quản lý luồng dữ liệu MQTT.
+
+Tự động tối ưu hóa tài nguyên phần cứng (bản V2 này được viết lại bằng ngôn ngữ C ở lõi bên dưới nên chạy cực kỳ nhanh và mượt hơn bản V1 ngày xưa).
+
+2. Thư viện này giúp bạn làm được gì trên Raspberry Pi?
+Dựa vào thư viện này, bạn sẽ lập trình được 3 tính năng cốt lõi của một thiết bị AWS IoT:
+
+Publish (Gửi dữ liệu lên): Cứ mỗi 15-20 giây, code Python sẽ đọc nhiệt độ, độ ẩm từ DHT11 rồi dùng SDK này để "bắn" một gói tin JSON lên AWS IoT Core.
+
+Subscribe (Nhận lệnh từ trên xuống): Bạn có thể lập trình cho Raspberry Pi luôn "lắng nghe" một chủ đề (Topic) trên AWS. Khi bạn bấm nút trên giao diện web AWS, AWS sẽ gửi tín hiệu xuống, SDK nhận được sẽ kích hoạt bật/tắt relay hoặc đèn LED trên Pi.
+
+Device Shadow (Bản sao thiết bị): Đây là tính năng rất hay của AWS. SDK này giúp đồng bộ trạng thái của Raspberry Pi lên đám mây. Ví dụ: Nếu Raspberry Pi bị mất điện (offline), bạn vẫn có thể lên mạng đặt lịch "Khi nào có điện lại thì bật quạt". Ngay khi Pi vừa kết nối mạng trở lại, SDK sẽ tự động check trạng thái "Shadow" này và bật quạt ngay lập tức.
+
+
+3. Cách cài đặt thư viện này trên Raspberry Pi
+Để chuẩn bị cho bài học tiếp theo, bạn có thể mở Terminal trên Raspberry Pi lên và chạy lệnh sau để cài đặt thư viện này thông qua trình quản lý gói pip:
+
+Bash
+pip install awsiotsdk
+
+--- sending dataa Pi to AWS iot Core
+--- reading data in aws iot Core
+
+Pi - MQTT broker - MQTT test client
+iot Core - test - device advisor - mqtt test client
+
+Ngoài MQTT ra, chiếc Raspberry Pi của bạn là một chiếc máy tính mini chạy hệ điều hành Linux (Raspbian) cực kỳ mạnh mẽ. Vì vậy, nó có thể dùng được TẤT CẢ các giao thức truyền thông đang tồn tại trên thế giới, miễn là bạn cài đúng thư viện Python cho nó.
+
+Đối với các dự án IoT (cho dù có kết nối với AWS hay các nền tảng khác), bạn có thể dùng các giao thức phổ biến sau thay thế hoặc bổ sung cho MQTT:
+
+1. HTTPS (Hypertext Transfer Protocol Secure) - Giao thức Web
+Cách hoạt động: Giống như cách bạn lướt web, Raspberry Pi đóng vai trò là Client, sử dụng các phương thức GET hoặc POST để gửi dữ liệu lên Server.
+
+Ứng dụng trên Pi: Dùng thư viện requests của Python để đẩy dữ liệu nhiệt độ lên ThingSpeak, gửi Webhook lên IFTTT, hoặc gửi trực tiếp lên API của AWS IoT Core (qua cổng 443).
+
+Khi nào dùng: Khi bạn muốn viết code đơn giản, không cần cấu hình kết nối liên tục (Keep-alive) phức tạp của MQTT, hoặc khi cần tải các file nặng (như chụp ảnh từ Pi Camera rồi gửi lên Google Drive/AWS S3).
+
+2. HTTP Server / REST API (Biến Raspberry Pi thành Máy chủ)
+Cách hoạt động: Thay vì Pi đi gửi dữ liệu cho người khác, bạn biến Pi thành một Web Server. Điện thoại hoặc máy tính của bạn sẽ truy cập vào địa chỉ IP của Pi để xem dữ liệu hoặc ra lệnh.
+
+Ứng dụng trên Pi: Sử dụng các framework Python như Flask hoặc FastAPI. Bạn có thể viết một trang Web nhỏ chạy trực tiếp trên Pi. Khi bạn vào điện thoại gõ http://192.168.1.5/bat-den, Pi sẽ tự động bật đèn LED.
+
+Khi nào dùng: Khi bạn muốn điều khiển thiết bị trong mạng nội bộ gia đình (Mạng LAN/Wifi) mà không muốn dữ liệu đi vòng lên Internet hoặc các dịch vụ đám mây bên ngoài.
+
+3. CoAP (Constrained Application Protocol) - Đối thủ của MQTT
+Cách hoạt động: CoAP được mệnh danh là "HTTPS phiên bản siêu nhẹ". Nó hoạt động theo mô hình Hỏi - Đáp (Request-Response) giống HTTPS nhưng chạy trên nền UDP thay vì TCP, giúp gói tin cực kỳ nhỏ và truyền đi rất nhanh.
+
+Ứng dụng trên Pi: Sử dụng thư viện Python Aiocoap.
+
+Khi nào dùng: Khi bạn làm các hệ thống cảm biến công nghiệp cần mô hình Hỏi - Đáp truyền thống nhưng phần cứng và băng thông mạng quá yếu không gánh nổi HTTPS.
+
+4. AMQP (Advanced Message Queuing Protocol) - Giao thức nhắn tin nâng cao
+Cách hoạt động: Hoạt động theo mô hình Publish/Subscribe giống MQTT nhưng có cấu trúc rất phức tạp, bảo mật cực cao và đảm bảo tin nhắn không bao giờ bị thất lạc (định tuyến tin nhắn nâng cao).
+
+Ứng dụng trên Pi: Kết nối Raspberry Pi với các hệ thống hàng đợi tin nhắn lớn trong doanh nghiệp như RabbitMQ hoặc Apache Kafka.
+
+Khi nào dùng: Khi làm các dự án IoT quy mô lớn cho nhà máy, ngân hàng, nơi mà một gói tin cảm biến bị mất có thể gây thiệt hại nghiêm trọng.
+
+5. BLE (Bluetooth Low Energy) - Kết nối tầm ngắn tiết kiệm pin
+Cách hoạt động: Bản thân Raspberry Pi (từ bản Pi 3, Pi 4, Pi 5 trở lên) đã tích hợp sẵn phần cứng Bluetooth. Bạn có thể dùng nó để giao tiếp với các thiết bị xung quanh trong bán kính 10 mét.
+
+Ứng dụng trên Pi: Sử dụng thư viện Python Bleak hoặc bluepy. Raspberry Pi có thể kết nối với các cảm biến nhịp tim đeo tay, đồng hồ thông minh, hoặc các thẻ định vị (Beacon).
+
+Khi nào dùng: Khi bạn làm hệ thống quét thiết bị di động trong phòng, hoặc lấy dữ liệu từ các cảm biến không dây đặt gần Raspberry Pi mà không muốn dùng Wifi.
+
+💡 Tóm lại:
+Tùy thuộc vào kiến trúc hệ thống, chiếc Raspberry Pi của bạn có thể linh hoạt thay đổi:
+
+Muốn làm Smart Home, điều khiển tức thời: Dùng MQTT.
+
+Muốn làm Hệ thống lưu trữ, đẩy file hình ảnh/video: Dùng HTTPS.
+
+Muốn tự làm App điều khiển trong nhà không qua Internet: Dùng Flask (HTTP Server) hoặc Bluetooth.
+
+#--- Node-Red Iot
+Node-RED là một công cụ lập trình trực quan (Visual Programming) được phát triển ban đầu bởi IBM vào năm 2013, chuyên dùng để kết nối các thiết bị phần cứng, các ứng dụng phần mềm (APIs) và các dịch vụ trực tuyến trong hệ thống IoT lại với nhau.
+
+Thay vì phải ngồi viết hàng trăm dòng code Python, C++ hay JavaScript khô khan, Node-RED cho phép bạn kéo-và-thả (Drag-and-Drop) các khối chức năng (gọi là các Node) rồi nối dây chúng lại với nhau trên giao diện Web để tạo thành một luồng xử lý tự động (gọi là Flow).
+
+Lập trình không cần code nhiều (Low-code): Bạn chỉ cần click chuột để thiết lập. Ví dụ: Để đọc dữ liệu từ một Topic MQTT, bạn chỉ cần kéo khối mqtt in ra, điền địa chỉ Broker vào là xong, không cần cấu hình thư viện phức tạp.
+
+Chạy mượt mà trên Raspberry Pi: Node-RED được xây dựng trên nền tảng Node.js (JavaScript). Nó rất nhẹ và hoạt động cực kỳ tối ưu trên các máy tính mini như Raspberry Pi. Thậm chí trong hệ điều hành Raspberry Pi OS bản đầy đủ, Node-RED thường được cài đặt sẵn.
+
+Hệ sinh thái "Nút" khổng lồ: Cộng đồng IoT toàn thế giới đã viết sẵn hàng ngàn khối chức năng cho mọi loại thiết bị (Cảm biến DHT11, Camera, Cơ sở dữ liệu MySQL, AWS IoT Core, Telegram, Gmail...). Bạn chỉ cần tìm kiếm và bấm "Install" để dùng.
+
+Tự tạo giao diện điều khiển (Dashboard) siêu nhanh: Node-RED tích hợp sẵn thư viện node-red-dashboard. Bạn có thể kéo các nút nhấn, thanh trượt (slider), biểu đồ (chart) để tự tạo một trang giao diện Web điều khiển nhà thông minh cực kỳ đẹp mắt mà không cần biết lập trình HTML/CSS.
+
+--
+hardware device - weather , sms, cloud, enerprise api - web baed applications or tools
+
+run loccally, on a device, in the cloud
+
+https://nodered.org/
+https://nodered.org/docs/user-guide/
+https://flowfuse.com/
+
+Pi - aws iot core - node-red - dashbaord
+
+node fuse account
+message, payload, flows
+
+--- aws iot core sensor data interfration node -red
+aws iot - node red
+
+Pi MQTT publisher - aws iot core MQTT broker - node-red MQTT Subscribe
+
+mqtt publisher: connect automatically , ise TLS, 8883, aws iot, certificate (pem, key)
+
+mqtt subscriber: 8883, iot aws, use tls, server, action, QoS, json output
+
+-> deploy
+
+#--- Smart umberalla proj
+
+openweathermap api
+
+
+#--- rashberry virtual box
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
